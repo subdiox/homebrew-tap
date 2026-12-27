@@ -1,8 +1,8 @@
 cask "genmai" do
-  version "2.0.3"
-  sha256 "18e5409809282b4990d3660edc14cf2115c0c616108b186bb4ffac109dc649b7"
+  version "2.0.2"
+  sha256 "17ba71b8199b66b703d920f463358de2f115f5b3d0efb328386aceec6dcc4051"
 
-  url "https://github.com/subdiox/genmai-ime/releases/download/v#{version}/Genmai.pkg"
+  url "https://github.com/subdiox/genmai-ime/releases/download/v#{version}/Genmai.pkg?build=5"
   name "Genmai"
   desc "Japanese input method with optional on-device AI conversion"
   homepage "https://github.com/subdiox/genmai-ime"
@@ -15,20 +15,19 @@ cask "genmai" do
                   executable: "/Library/Input Methods/Genmai.app/Contents/Resources/Genmai.app/Contents/MacOS/Genmai",
                   args:       ["--cli"]
 
-  uninstall script:  {
-              executable: "/Library/Input Methods/Genmai.app/Contents/Helpers/GenmaiInputSourceTool",
-              args:       ["--remove-system"],
-              sudo:       true,
-            },
-            pkgutil: "^io\\.github\\.subdiox\\.genmai\\.pkg$"
+  uninstall pkgutil: "^io\\.github\\.subdiox\\.genmai\\.pkg$"
+
+  uninstall_postflight_steps do
+    warn "When Homebrew finishes, log out of macOS and log back in to refresh the input menu."
+  end
 
   caveats <<~EOS
-    入力メニューで「ひらがな (Genmai)」を選ぶと日本語を入力できます。
-    反映されない場合はシステム設定や使用中のアプリを開き直し、それでも表示されない場合は再ログインしてください。
+    Log out of macOS and log back in to finish installing Genmai.
+    Then choose Hiragana (Genmai) from the input menu.
 
-    AI 変換を使うには、次のコマンドでモデルをダウンロードしてください。
+    To enable optional AI conversion, run this command without sudo after logging back in:
       genmai model install
 
-    準備が完了すると AI 変換がオンになります。辞書変換だけならダウンロードは不要です。
+    Setup can take over a minute. Dictionary conversion works without the model.
   EOS
 end

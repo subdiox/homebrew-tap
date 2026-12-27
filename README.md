@@ -14,12 +14,17 @@ password. If you want to install Genmai for your account only, download
 [Genmai.pkg](https://github.com/subdiox/genmai-ime/releases/latest/download/Genmai.pkg)
 and choose **Install for me only**.
 
-Choose **Hiragana (Genmai)** from the input menu. If Genmai is missing, open
+Allow Genmai if macOS asks to add an input source. **Save your work, log out of macOS and log back in.**
+Then choose **Hiragana (Genmai)** from the input menu. If Genmai is missing, open
 **System Settings → Keyboard → Input Sources → Edit…** and choose **+ → Japanese → Genmai → Add**.
+
+If you installed the original 2.0.2 or the withdrawn 2.0.3, run `brew update` followed by
+`brew reinstall --cask subdiox/tap/genmai` once to get **2.0.2 (build 5)**. Log out and back in
+when Homebrew finishes.
 
 ## Optional AI conversion
 
-Dictionary conversion works immediately. To enable AI conversion for your own account, run the
+After you log back in, dictionary conversion works offline. To enable AI conversion for your own account, run the
 following command without `sudo`. Setup can take over a minute.
 
 ```sh
@@ -36,6 +41,5 @@ genmai model install
 Genmai Settings shows these commands with a Copy button. Uninstalling with Homebrew keeps your
 settings, user dictionary, learning data and model files.
 
-Homebrew requests administrator access when needed. If System Settings or another app still shows
-the old input sources after installation or removal, quit and reopen that app. If the list is still
-out of date, log out and back in.
+**Log out of macOS and log back in after updating or uninstalling.** The input menu and open apps
+can keep using the previous version until you do.
