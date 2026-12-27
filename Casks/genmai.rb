@@ -1,6 +1,6 @@
 cask "genmai" do
-  version "2.0.2"
-  sha256 "f9f4d1899ec0a46c3bf1a51b6ba8232c63e69b34488e8cf09a59a74862639cc2"
+  version "2.0.3"
+  sha256 "18e5409809282b4990d3660edc14cf2115c0c616108b186bb4ffac109dc649b7"
 
   url "https://github.com/subdiox/genmai-ime/releases/download/v#{version}/Genmai.pkg"
   name "Genmai"
@@ -15,9 +15,17 @@ cask "genmai" do
                   executable: "/Library/Input Methods/Genmai.app/Contents/Resources/Genmai.app/Contents/MacOS/Genmai",
                   args:       ["--cli"]
 
-  uninstall pkgutil: "^io\\.github\\.subdiox\\.genmai\\.pkg$"
+  uninstall script:  {
+              executable: "/Library/Input Methods/Genmai.app/Contents/Helpers/GenmaiInputSourceTool",
+              args:       ["--remove-system"],
+              sudo:       true,
+            },
+            pkgutil: "^io\\.github\\.subdiox\\.genmai\\.pkg$"
 
   caveats <<~EOS
+    入力メニューで「ひらがな (Genmai)」を選ぶと日本語を入力できます。
+    反映されない場合はシステム設定や使用中のアプリを開き直し、それでも表示されない場合は再ログインしてください。
+
     AI 変換を使うには、次のコマンドでモデルをダウンロードしてください。
       genmai model install
 

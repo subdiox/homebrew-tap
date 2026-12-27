@@ -14,8 +14,8 @@ password. If you want to install Genmai for your account only, download
 [Genmai.pkg](https://github.com/subdiox/genmai-ime/releases/latest/download/Genmai.pkg)
 and choose **Install for me only**.
 
-If Genmai is missing from the input menu, open **System Settings → Keyboard → Input Sources → Edit…**
-and choose **+ → Japanese → Genmai → Add**.
+Choose **Hiragana (Genmai)** from the input menu. If Genmai is missing, open
+**System Settings → Keyboard → Input Sources → Edit…** and choose **+ → Japanese → Genmai → Add**.
 
 ## Optional AI conversion
 
@@ -35,3 +35,7 @@ genmai model install
 
 Genmai Settings shows these commands with a Copy button. Uninstalling with Homebrew keeps your
 settings, user dictionary, learning data and model files.
+
+Homebrew requests administrator access when needed. If System Settings or another app still shows
+the old input sources after installation or removal, quit and reopen that app. If the list is still
+out of date, log out and back in.
